@@ -2,6 +2,33 @@
     width: 350px;
     height: 100%;
     border-radius: 16px;
-    padding: var(--padding);
+    padding: var(--column-padding);
     background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--column-gap);
+}
+
+.scontainer {
+    padding-left: 4px;
+    padding-right: 4px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.scontainer > div {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.scontainer2 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--column-inner-gap);
+    overflow-y: auto;
 }

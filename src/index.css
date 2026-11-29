@@ -23,6 +23,16 @@
     --ws-body-gap : 16px;
 
     --panel-gap : 16px;
+
+    --column-gap : 8px;
+    --column-inner-gap : 4px;
+    --column-padding : 12px 6px;
+
+    --card-border : rgb(56 , 56 , 56);
+    --card-padding : 12px 10px;
+    --card-border-radius : 8px;
+    --card-gap : 12px;
+    --card-inner-gap : 4px;
 }
 
 * {
@@ -47,6 +57,14 @@ body {
 
 dialog {
     margin: auto;
+}
+
+.scroll-box {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bg-secondary) transparent;
+}
+.scroll-box::-webkit-scrollbar-thumb:hover {
+    background: rgb(97, 97, 97);
 }
 
 

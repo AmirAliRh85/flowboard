@@ -9,7 +9,7 @@ type Card =
 
     priority? : Priority;
     assignee? : string;
-    labels? : string;
+    labels? : string[];
     date? : string;
 };
 

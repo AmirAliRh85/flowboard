@@ -10,8 +10,12 @@ export const handlers = [
                 numOfColumns : 3,
                 columns : [{
                     name : "Todo",
-                    numOfTasks : 3,
-                    cards : [{name : "something1"} , {name : "something2"} , {name : "something3"}],
+                    numOfTasks : 7,
+                    cards : [
+                        {name : "something1" , priority : "high"} , {name : "something2" , priority : "low" , date : "1405/05/23"} , {name : "something3" , date : "tomorrow" , labels : ["hello" , "hello2" , "this is important"]} , 
+                        {name : "something1" , priority : "medium"} , {name : "something2"} , {name : "something3"} ,
+                        {name : "something1" , priority : "high"} , {name : "something2"} , {name : "something3"} ,
+                    ],
                 },
                 {
                     name : "In Progress",

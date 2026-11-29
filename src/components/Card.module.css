@@ -1,10 +1,45 @@
 .container {
     border: 1px solid var(--bg-secondary);
-    background-color: var(--bg-primary);
+    background-color: var(--bg-secondary);
     padding: var(--padding);
     transition: border 100ms ease;
+    padding: var(--card-padding);
+    border-radius: var(--card-border-radius);
+    display: flex;
+    flex-direction: column;
+    gap: var(--card-gap);
 }
 
 .container:hover {
-    border: 1px solid rgb(194, 194, 194);
+    border: 1px solid var(--card-border);
+    cursor: grab;
+}
+
+.container:active {
+    cursor: grabbing;
+}
+
+.container > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--card-inner-gap);
+}
+
+.btn {
+    padding: 2px 8px;
+    border: 1px solid rgba(255 , 255 , 255 , 0.04);
+    gap: 8px;
+}
+
+.high {
+    color: rgb(255 , 90 , 81);
+}
+
+.medium {
+    color: rgb(218 , 167 , 35);
+}
+
+.low {
+    color: rgb(96 , 165 , 250);
 }
