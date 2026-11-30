@@ -18,3 +18,43 @@
     transform: translateX(-240px);
     width: 0px;
 }
+
+.container .dialogAddProject {
+    gap: 16px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.container .dialogAddProject > div {
+    padding: 24px 16px;
+    height: 24px;
+}
+
+.container .dialogAddProject > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.container .dialogAddProject > form > .div {
+    padding: 24px 16px;
+    min-height: auto;
+    flex: 1;
+}
+
+.container .dialogAddProject > form > hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    height: 1px;
+}
+
+.container .dialogAddProject > form > .div2 {
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 12px;
+    max-height: 30px;
+    background-color: var(--bg-third);
+}

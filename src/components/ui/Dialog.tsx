@@ -6,9 +6,10 @@ type DialogProps =
     isOpen : boolean;
     onClose : () => void;
     children? : React.ReactNode;
+    className? : string;
 }
 
-function Dialog({isOpen , onClose , children} : DialogProps)
+function Dialog({isOpen , onClose , children , className} : DialogProps)
 {
     const dialogRef = useRef<HTMLDialogElement | null>(null);
 
@@ -31,7 +32,7 @@ function Dialog({isOpen , onClose , children} : DialogProps)
         if (!_dialog || !dialogRef)
             return;
 
-        const handleClose = () => {setInterval(() => {} , 250);onClose();};
+        const handleClose = () => {setInterval(() => {} , 250); onClose();};
 
         _dialog.addEventListener("close" , handleClose);
     
@@ -45,7 +46,7 @@ function Dialog({isOpen , onClose , children} : DialogProps)
     };
 
     return (
-        <dialog ref={dialogRef} onClick={handleClick} className={styles.container}>
+        <dialog ref={dialogRef} onClick={handleClick} className={`${styles.container} ${className}`}>
             {children}
         </dialog>
     )

@@ -14,7 +14,7 @@ function Dashboard()
             <Routes>
                 <Route index element={<Navigate to="/home"/>}/>
                 <Route path="home" element={<Home/>}/>
-                <Route path="projects/:projectID" element={<Projects/>}/>
+                <Route path="boards/:boardID" element={<Projects/>}/>
                 <Route path="*" element={<NotFound/>}/>
             </Routes>
         </div>

@@ -27,19 +27,19 @@
 }
 
 .btn {
-    padding: 2px 8px;
-    border: 1px solid rgba(255 , 255 , 255 , 0.04);
-    gap: 8px;
+    padding: 2px 8px !important;
+    border: 1px solid rgba(255 , 255 , 255 , 0.04) !important;
+    gap: 8px !important;
 }
 
 .high {
-    color: rgb(255 , 90 , 81);
+    color: rgb(255 , 90 , 81) !important;
 }
 
 .medium {
-    color: rgb(218 , 167 , 35);
+    color: rgb(218 , 167 , 35) !important;
 }
 
 .low {
-    color: rgb(96 , 165 , 250);
+    color: rgb(96 , 165 , 250) !important;
 }

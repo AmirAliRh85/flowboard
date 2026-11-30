@@ -28,12 +28,12 @@ This task is about **real-world React skills**: state management, data fetching 
 - **React 18+** with **TypeScript** (strict mode on). No `any` unless justified in a comment ✅
 - Functional components and hooks only (no class components) ✅
 - **Vite** as the build tool ✅
-- Routing with **React Router**
-- Server state with **TanStack Query** (React Query). Client/UI state with **Zustand** or React Context. Justify your choice in the README
+- Routing with **React Router** ✅
+- Server state with **TanStack Query** (React Query). Client/UI state with **Zustand** or React Context. Justify your choice in the README ✅
 - Styling: **Tailwind CSS** or CSS Modules (pick one and stay consistent). No heavy UI kit (no MUI/Ant); build your own base components ✅
 - Drag and drop: **dnd-kit** (recommended) or `@hello-pangea/dnd`
 - Forms: **React Hook Form** + **Zod** validation
-- Mock backend: **MSW (Mock Service Worker)** or `json-server`, with realistic latency and random failures (to test error handling)
+- Mock backend: **MSW (Mock Service Worker)** or `json-server`, with realistic latency and random failures (to test error handling) ✅
 - **ESLint + Prettier** (strict rules), **Vitest + React Testing Library**, and at least a few **Playwright** end-to-end tests
 - Every dependency must be justified in the README
 
