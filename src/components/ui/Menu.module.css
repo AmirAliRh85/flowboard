@@ -1,0 +1,35 @@
+.container {
+    display: flex;
+    flex-direction: column;
+    
+    inset: auto;
+    margin: 0;
+  
+    position-area: bottom span-right;
+    margin-top: 4px;
+  
+    min-width: 180px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary);
+  
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 120ms ease,
+                transform 120ms ease,
+                display 120ms allow-discrete,
+                overlay 120ms allow-discrete;
+}
+
+.container:popover-open {
+    opacity: 1;
+    transform: none;
+}
+
+@starting-style {
+    .container:popover-open {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+}

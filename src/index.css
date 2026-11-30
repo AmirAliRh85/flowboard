@@ -85,12 +85,13 @@ dialog {
 }
 
 .PanelButton {
+    border-top: 1px solid var(--btn-bg);
     width: 100%;
     color: var(--color-disabled);
     padding: 4px 8px;
 }
 
-.PanelButton:focus {
+.PanelButton.active {
     background: linear-gradient(0deg , rgba(255 , 255 , 255 , 0.05) , rgba(255 , 255 , 255 , 0.15));
     color: var(--color);
     border-top: 1px solid rgba(255 , 255 , 255 , 0.2);
@@ -117,6 +118,9 @@ a {
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+}
+.flex-e {
+    flex-direction: row-reverse;
 }
 .flex-c {
     display: flex;

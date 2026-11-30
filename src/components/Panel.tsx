@@ -2,11 +2,15 @@ import styles from "./Panel.module.css";
 import Button from "./ui/Button";
 import { usePanelStore } from "../hooks/store";
 import { ChevronDown, Search , Home, Plus, MoreHorizontal } from "lucide-react";
-import { useRef , useState , type CSSProperties } from "react";
-import { Dialog } from "./ui/Dialog";
+import { useEffect, useRef , useState , type CSSProperties } from "react";
 import { Link } from "react-router";
+import { fetchBoardsName } from "../lib/api";
+import { Menu } from "./ui/Menu";
 
-type PanelButtonProps = {
+type PanelButtonProps =
+{
+    name : string;
+
     children? : React.ReactNode;
     onClickFn? : (e : React.MouseEvent) => void;
     onClickFnInner? : (e : React.MouseEvent) => void;
@@ -20,14 +24,15 @@ type PanelButtonProps = {
 function PanelButton(props : PanelButtonProps)
 {
     const buttonRef = useRef<HTMLButtonElement | null>(null);
+    const name = usePanelStore((state) => state.name);
 
     return (
-        <button ref={buttonRef} onClick={props.onClickFn} className={`PanelButton ${props.className}`} style={props.style}>
+        <button ref={buttonRef} onClick={props.onClickFn} className={`PanelButton ${name === props.name ? "active" : ""} ${props.className}`} style={props.style}>
             {props.children}
             {   
                 (props.more ?? true) &&
 
-                <Button className="p-4 icon" onClickFn={props.onClickFnInner}>
+                <Button className={`p-4 icon`} onClickFn={props.onClickFnInner}>
                     <MoreHorizontal width={16} height={16}/>
                 </Button>
             }
@@ -39,7 +44,16 @@ function PanelButton(props : PanelButtonProps)
 function Panel()
 {
     const isCollapsed = usePanelStore((state) => state.isCollapsed);
-    const [isOpen , setIsOpen] = useState(false);
+    const [boardsName , setBoardsName] = useState<string[]>([]);
+    const setPanelButton = usePanelStore((state) => state.setPanelButton);
+    const menuRef = useRef<HTMLDivElement | null>(null);
+
+    const closeMenu = () => menuRef.current?.hidePopover();
+
+    useEffect(() =>
+    {
+        fetchBoardsName().then((data) => setBoardsName(data));
+    } , []);
 
     return (
         <div className={`${styles.container} ${isCollapsed ? styles.containerIsCollapsed : null}`}>
@@ -55,7 +69,7 @@ function Panel()
 
             <div className="font-s">
                 <Link to="home">
-                    <PanelButton more={false} className="p-8">
+                    <PanelButton name="home" onClickFn={() => setPanelButton("home")} more={false} className="p-8">
                             <div className="flex-r gap">
                                 <Home width={16} height={16}/>
                                 <p>Home</p>
@@ -72,18 +86,21 @@ function Panel()
                     </Button>
                 </div>
 
-                <div>
-                    <Link to="projects">
-                        <PanelButton onClickFnInner={() => setIsOpen(!isOpen)}>
-                            <p>My first project</p>
-                        </PanelButton>
-                    </Link>
-                </div>
+                {
+                boardsName.map((elem : string) => 
+                {
+                    return (
+                        <div>
+                            <Link to={`projects/${elem}`}>
+                                <PanelButton name={elem} onClickFn={() => setPanelButton(elem)}>
+                                    <p>{elem}</p>
+                                </PanelButton>
+                            </Link>
+                        </div>
+                    )
+                })                
+                }
             </div>
-
-            <Dialog isOpen={isOpen} onClose={() => setIsOpen(false)}>
-
-            </Dialog>
         </div>
     );
 }

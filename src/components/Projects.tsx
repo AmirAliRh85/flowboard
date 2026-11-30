@@ -1,29 +1,36 @@
 import { WorkSpace , WorkSpaceBody , WorkSpaceHeader , WorkSpaceMiddle } from "./Workspace";
 import Button from "./ui/Button";
 import { usePanelStore } from "../hooks/store";
-import { PanelLeft , Search , ListFilterIcon , SlidersHorizontal } from "lucide-react";
-import { useEffect, useState } from "react";
+import { PanelLeft , Search , ListFilterIcon , SlidersHorizontal} from "lucide-react";
+import { useEffect, useId, useState } from "react";
 import type { Board, Column } from "../utils/types";
 import { Column_C } from "./Column";
+import { fetchBoards } from "../lib/api";
+import { useParams } from "react-router";
 
 function Projects()
 {
+    const {projectID} = useParams();
     const setIsCollapsed = usePanelStore((state) => state.setIsCollapsed);
-    const [boards , setBoards] = useState<Board>();
+    const [board , setBoard] = useState<Board>();
 
     useEffect(() =>
     {
-        async function load()
+        fetchBoards().then((data) =>
         {
-            const response = await fetch("/api/projects");
-            const data = await response.json();
-            console.log(data);
-            setBoards(data[0]);
-        };
+            data.forEach((elem) =>
+            {
+                if (elem.name === projectID)
+                {
+                    setBoard(elem);
+                    return;
+                }
+            });
+        });
 
-        load();
+    } , [projectID]);
 
-    } , []);
+    const id = useId();
 
     return (
         <WorkSpace>
@@ -36,6 +43,10 @@ function Projects()
             </WorkSpaceHeader>
             
             <WorkSpaceMiddle>
+                <div>
+                    
+                </div>
+
                 <div className="flex-r">
                     <Button>
                         <Search width={16} height={16}/>
@@ -51,8 +62,8 @@ function Projects()
 
             <WorkSpaceBody className="WorkSpaceBody">
                 {
-                    boards &&
-                    boards.columns.map((elem : Column) =>
+                    board &&
+                    board.columns.map((elem : Column) =>
                     {
                         return (
                             <Column_C col={elem}/>
