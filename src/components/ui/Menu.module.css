@@ -5,8 +5,9 @@
     inset: auto;
     margin: 0;
   
-    position-area: bottom span-right;
     margin-top: 4px;
+
+    position: fixed;
   
     min-width: 180px;
     padding: 4px;
@@ -20,6 +21,8 @@
                 transform 120ms ease,
                 display 120ms allow-discrete,
                 overlay 120ms allow-discrete;
+
+    overflow-y: auto;
 }
 
 .container:popover-open {

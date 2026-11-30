@@ -26,13 +26,14 @@ type BoardState =
     addBoard : (b : Board) => void;
     setBoard : (b : Board) => void;
 
-    addCard : (col : Column , card : Card) => void;
+    addCard : (boardName : string , col : Column , card : Card) => void;
 }
 
-export const useBoardStore = create<BoardState>((set , get) => (
-{
+export const useBoardStore = create<BoardState>((set , get) =>
+({
     boards: new Map(BOARDS),
     boardsName : BOARDS_NAMES,
+
     addBoard : (b : Board) =>
     {
         if (get().boards.has(b.name))
@@ -47,6 +48,7 @@ export const useBoardStore = create<BoardState>((set , get) => (
             return { boards : next , boardsName :  [...state.boardsName , b.name] };
         });
     },
+
     setBoard : (b : Board) =>
     {
         set((state) => 
@@ -57,14 +59,34 @@ export const useBoardStore = create<BoardState>((set , get) => (
         });
     },
 
-    addCard : (col : Column , card : Card) =>
+    addCard : (boardName : string , col : Column , card : Card) =>
     {
         set((state) =>
         {
-            const current_panel_button = usePanelStore(s => s.name);
+            const _board : Board = {...get().boards.get(boardName)};
+            const _boards = new Map<string , Board>([...get().boards]);
+            
+            for (let i = 0 ; i < _board.columns.length ; i++)
+            {
+                if (_board.columns[i].name === col.name)
+                {
+                    for (let j = 0 ; j < col.numOfTasks ; j++)
+                    {
+                        if (card.name === col.cards[j].name)
+                        {
+                            alert("This card already exists");
+                            throw new Error("This card already exists");
+                        }
+                    }
+    
+                    _boards.get(boardName).columns[i].cards.push(card);
+                    _boards.get(boardName).columns[i].numOfTasks++;
+                    _boards.get(boardName).numOfTasks++;
+                    break;
+                }
+            }
 
-            const new_boards = new Map(state.boards);
-            new_boards.get(current_panel_button);
+            return {boards : _boards};
         });
     },
 }));

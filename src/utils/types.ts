@@ -29,4 +29,4 @@ type Board =
     columns : Column[];
 }
 
-export {type Card , type Column , type Board}
+export {type Card , type Column , type Board , type Priority}

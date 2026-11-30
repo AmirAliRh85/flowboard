@@ -26,20 +26,13 @@ type PanelButtonProps =
 
 function PanelButton(props : PanelButtonProps)
 {
-    const buttonRef = useRef<HTMLButtonElement | null>(null);
     const name = usePanelStore((state) => state.name);
 
+    
     return (
-        <button ref={buttonRef} onClick={props.onClickFn} className={`PanelButton ${name === props.name ? "active" : ""} ${props.className}`} style={props.style}>
+        <div onClick={props.onClickFn} className={`PanelButton ${name === props.name ? "active" : ""} ${props.className}`} style={props.style}>
             {props.children}
-            {   
-                (props.more ?? true) &&
-
-                <Button className={`p-4 icon`} onClickFn={props.onClickFnInner}>
-                    <MoreHorizontal width={16} height={16}/>
-                </Button>
-            }
-        </button>
+        </div>
     );
 };
 
@@ -124,7 +117,7 @@ function Panel()
                     return (
                         <div>
                             <Link to={`boards/${elem}`}>
-                                <PanelButton name={elem} onClickFn={() => setPanelButton(elem)}>
+                                <PanelButton name={elem} onClickFn={() => {setPanelButton(elem); }}>
                                     <p>{elem}</p>
                                 </PanelButton>
                             </Link>

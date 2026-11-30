@@ -4,7 +4,7 @@ import { useBoardStore, usePanelStore } from "../hooks/store";
 import { PanelLeft , Search , ListFilterIcon , SlidersHorizontal} from "lucide-react";
 import { useParams } from "react-router";
 import { Column_C } from "./Column";
-import type { Board, Column } from "../utils/types";
+import type { Column } from "../utils/types";
 // import { fetchBoards } from "../lib/api";
 
 function Projects()
@@ -28,7 +28,9 @@ function Projects()
             
             <WorkSpaceMiddle>
                 <div>
-                    
+                    <button className="ButtonBordered p-4" >
+                        Add Column
+                    </button>
                 </div>
 
                 <div className="flex-r">
@@ -50,7 +52,7 @@ function Projects()
                     board.columns.map((elem : Column) =>
                     {
                         return (
-                            <Column_C col={elem}/>
+                            <Column_C col={elem} boardName={boardID}/>
                         );
                     })
                 }

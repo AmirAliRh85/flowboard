@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 :root {
     --bg-primary : rgb(17 , 17 , 17);
     --bg-secondary : rgb(25 , 25 , 25);
@@ -93,7 +95,7 @@ dialog {
     border-top: 1px solid var(--btn-bg);
     width: 100%;
     color: var(--color-disabled);
-    padding: 4px 8px;
+    padding: 8px 8px;
 }
 
 .PanelButton.active {
@@ -128,6 +130,20 @@ dialog {
     border: none;
     outline: none;
 }
+.InputN {
+    border: none;
+    background-color: transparent;
+    height: 32px;
+    width: 100%;
+    padding: 4px;
+    color: var(--color);
+    font-weight: lighter;
+    font-size: 16px;
+}
+.InputN:focus {
+    border: none;
+    outline: none;
+}
 
 .TextArea {
     border: none;
@@ -144,6 +160,7 @@ dialog {
     border: none;
     outline: none;
 }
+
 
 a {
     color: inherit;
@@ -182,15 +199,6 @@ a {
 }
 .w-f {
     width: 100%;
-}
-.p-0 {
-    padding: 0px;
-}
-.p-4 {
-    padding: 4px;
-}
-.p-8 {
-    padding: 8px;
 }
 .circle {
     border-radius: 50%;
