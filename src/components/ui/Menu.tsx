@@ -13,7 +13,8 @@ type MenuProps =
     buttonRef? : React.RefObject<HTMLButtonElement | null>;
 };
 
-export function Menu(props : MenuProps) {
+export function Menu(props : MenuProps)
+{
     const id = useId();
     const buttonRef = useRef<HTMLButtonElement | null>(null);
     const divRef = useRef<HTMLDivElement | null>(null);
@@ -28,7 +29,7 @@ export function Menu(props : MenuProps) {
         const rect = buttonRef.current?.getBoundingClientRect();
         const rect_div = divRef.current?.getBoundingClientRect();
         const rect_body = document.body.getBoundingClientRect();
-        const PADDING = 8;
+        const PADDING = 4;
 
         if (rect.top + rect.height + rect_div.height > rect_body.height)
         {
@@ -36,7 +37,7 @@ export function Menu(props : MenuProps) {
         }
         else
         {
-            setMenuPos({x : rect.left , y : rect.top + rect.height + PADDING - 8});
+            setMenuPos({x : rect.left , y : rect.top + rect.height + PADDING});
         }
     }
 

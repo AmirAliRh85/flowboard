@@ -1,12 +1,24 @@
 import { Calendar } from "lucide-react";
-import type { Card } from "../utils/types";
+import type { Board, Card, Column } from "../utils/types";
 import {Button} from "./ui/Button";
 import styles from "./Card.module.css";
+import { useBoardStore } from "../hooks/store";
+import { useSortable } from "@dnd-kit/react/sortable";
 
-export function Card_C({card} : {card : Card})
+export function Card_C({board , col , card} : {board : Board , col : Column , card : Card})
 {
+    const setCard = useBoardStore(s => s.setCard);
+
+    const {ref , isDragging } = useSortable({
+        id : `${col.name}-${card.name}`,
+        index : card.idx,
+        group : col.idx,
+        type: "card",
+        accept: "card",
+    });
+
     return (
-        <div className={styles.container}>
+        <div className={styles.container} ref={ref} style={{    opacity: isDragging ? 0.5 : 1}}>
             <label>
                 {card.name}
             </label>

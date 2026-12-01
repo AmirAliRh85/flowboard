@@ -45,7 +45,7 @@ function Panel()
         if (data.projectName.trim() === "")
             return;
 
-        const board : Board = {name : data.projectName , numOfColumns : 0 , numOfTasks : 0 , columns : []};
+        const board : Board = {idx : 0 , name : data.projectName , numOfColumns : 0 , numOfTasks : 0 , columns : []};
         addBoard(board);
         setIsDialogOpen(false);
     }
@@ -102,7 +102,7 @@ function Panel()
                 </div>
 
                 {
-                boardsName.map((elem : string) => 
+                boardsName.map((elem) => 
                 {
                     return (
                         <div>

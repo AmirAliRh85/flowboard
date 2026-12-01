@@ -4,6 +4,8 @@ type Priority = "high" | "medium" | "low";
 
 type Card =
 {
+    idx : number;
+
     name : string;
     description? : string;
 
@@ -15,7 +17,10 @@ type Card =
 
 type Column =
 {
+    idx : number;
+
     name : string;
+
     numOfTasks : number;
     cards : Card[];
     icon? : LucideIcon;
@@ -23,6 +28,8 @@ type Column =
 
 type Board =
 {
+    idx : number;
+    
     name : string;
     numOfTasks : number;
     numOfColumns : number;

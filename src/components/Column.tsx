@@ -8,10 +8,15 @@ import { useBoardStore } from "../hooks/store";
 import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Menu } from "./ui/Menu";
+import { useDroppable } from "@dnd-kit/react";
+import { CollisionPriority } from "@dnd-kit/abstract";
 
-export function Column_C({col , boardName} : {col : Column , boardName : string})
-{
+
+
+export function Column_C({boardName , col} : {boardName : string , col : Column})
+{     
     const addCard = useBoardStore((s) => s.addCard)
+    const getBoard = useBoardStore(s => s.getBoard);
     
     const [isDialogOpen , setIsDialogOpen] = useState<boolean>(false);
 
@@ -19,8 +24,10 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
 
     const priorityRef = useRef<HTMLDivElement | null>(null);
     const [priority , setPriority] = useState<Priority>("low");
-    const dateRef = useRef<HTMLDivElement | null>(null);
-    const [date , setDate] = useState("");
+    // const dateRef = useRef<HTMLDivElement | null>(null);
+    // const [date , setDate] = useState("");
+    // const labelRef = useRef<HTMLDivElement | null>(null);
+    // const [label , setLabel] = useState("");
     
     function closeMenu(ref)
     {
@@ -33,12 +40,19 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
         if (data.taskName.trim() === "")
             return;
 
-        const card : Card = {name : data.taskName , description : data.taskDescription , priority : priority};
+        const card : Card = {idx : 0 , name : data.taskName.trim() , description : data.taskDescription.trim() , priority : priority};
 
-        addCard(boardName , col , card);
+        addCard(getBoard(boardName).idx , col.idx , card);
         
         setIsDialogOpen(false);
     }
+
+    const {ref , isDropTarget} = useDroppable({
+        id : `${col.name}`,
+        type: "column",
+        accept: "card",
+        collisionPriority: CollisionPriority.Low,
+    });
 
     return (
         <div className={styles.container}>
@@ -64,9 +78,9 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
                                 <div className={styles.div2}>
                                     <div {...register("taskPriority")}>
                                         <Menu menuRef={priorityRef} buttonChildren={priority} triggerClassName="BButton">
-                                            <Button onClick={() => {setPriority("high"); closeMenu(priorityRef);}}>High</Button>
-                                            <Button onClick={() => {setPriority("medium"); closeMenu(priorityRef);}}>Medium</Button>
-                                            <Button onClick={() => {setPriority("low"); closeMenu(priorityRef);}}>Low</Button>
+                                            <Button type="button" onClick={() => {setPriority("high"); closeMenu(priorityRef);}}>High</Button>
+                                            <Button type="button" onClick={() => {setPriority("medium"); closeMenu(priorityRef);}}>Medium</Button>
+                                            <Button type="button" onClick={() => {setPriority("low"); closeMenu(priorityRef);}}>Low</Button>
                                         </Menu>
                                     </div>
                                     <div>
@@ -86,12 +100,12 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
                 </Dialog>
             </div>
 
-            <div className={`${styles.scontainer2}`}>
+            <div className={`${styles.scontainer2}`} ref={ref}>
                 {
                     col.cards.map((elem : Card) =>
                     {
                         return (
-                            <Card_C card={elem}/>
+                            <Card_C board={getBoard(boardName)} col={col} card={elem}/>
                         )
                     })
                 }

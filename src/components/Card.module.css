@@ -19,6 +19,14 @@
     cursor: grabbing;
 }
 
+.container > label:hover {
+    cursor: grab;
+}
+
+.container > label:active {
+    cursor: grabbing;
+}
+
 .container > div {
     display: flex;
     flex-direction: row;
