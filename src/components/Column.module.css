@@ -1,5 +1,5 @@
 .container {
-    width: 350px;
+    min-width: 350px;
     height: 100%;
     border-radius: 16px;
     padding: var(--column-padding);

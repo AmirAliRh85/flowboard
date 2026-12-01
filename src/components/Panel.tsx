@@ -1,38 +1,28 @@
 import styles from "./Panel.module.css";
-import Button from "./ui/Button";
+import {BButton, Button} from "./ui/Button";
 import { useBoardStore, usePanelStore } from "../hooks/store";
-import { ChevronDown, Search , Home, Plus, MoreHorizontal } from "lucide-react";
-import { useEffect, useRef , useState , type CSSProperties } from "react";
+import { ChevronDown, Search , Home, Plus} from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
 // import { createBoard, fetchBoardsName } from "../lib/api";
-import { Menu } from "./ui/Menu";
 import { Dialog } from "./ui/Dialog";
 import { useForm } from "react-hook-form";
 import type { Board } from "../utils/types";
 
-type PanelButtonProps =
+type PanelButtonProps = React.ComponentPropsWithoutRef<"button"> |
 {
     name : string;
-
-    children? : React.ReactNode;
-    onClickFn? : (e : React.MouseEvent) => void;
-    onClickFnInner? : (e : React.MouseEvent) => void;
     className? : string;
-    style? : CSSProperties;
-
-    more? : boolean;
 };
 
 
-function PanelButton(props : PanelButtonProps)
+function PanelButton({name , className = "" , ...rest} : PanelButtonProps)
 {
-    const name = usePanelStore((state) => state.name);
-
+    const activePanelName = usePanelStore((state) => state.name);
     
     return (
-        <div onClick={props.onClickFn} className={`PanelButton ${name === props.name ? "active" : ""} ${props.className}`} style={props.style}>
-            {props.children}
-        </div>
+        <button {...rest} className={`${styles.PanelButton} ${activePanelName === name ? styles.active : ""} ${className}`}>
+        </button>
     );
 };
 
@@ -75,7 +65,7 @@ function Panel()
 
             <div className="font-s">
                 <Link to="home">
-                    <PanelButton name="home" onClickFn={() => setPanelButton("home")} more={false} className="p-8">
+                    <PanelButton name="home" onClick={() => setPanelButton("home")} className="p-8">
                             <div className="flex-r gap">
                                 <Home width={16} height={16}/>
                                 <p>Home</p>
@@ -87,7 +77,7 @@ function Panel()
             <div className="flex-c gap overflow-y">
                 <div className="flex-r">
                     <label className="font-s color">Projects</label>
-                    <Button className="color-s p-4" onClickFn={() => setIsDialogOpen(true)}>
+                    <Button className="color-s p-4" onClick={() => setIsDialogOpen(true)}>
                         <Plus width={16} height={16}/>
                     </Button>
 
@@ -103,8 +93,8 @@ function Panel()
                                 </div>
                                 <hr/>
                                 <div className={styles.div2}>
-                                    <button type="submit" className="ButtonBordered">Create Project</button>
-                                    <button onClick={() => setIsDialogOpen(false)} className="ButtonBordered">Cancel</button>
+                                    <BButton type="submit">Create Project</BButton>
+                                    <BButton type="button" onClick={() => setIsDialogOpen(false)}>Cancel</BButton>
                                 </div>
                             </form>
                         </div>
@@ -117,7 +107,7 @@ function Panel()
                     return (
                         <div>
                             <Link to={`boards/${elem}`}>
-                                <PanelButton name={elem} onClickFn={() => {setPanelButton(elem); }}>
+                                <PanelButton name={elem} onClick={() => {setPanelButton(elem); }}>
                                     <p>{elem}</p>
                                 </PanelButton>
                             </Link>
@@ -127,9 +117,6 @@ function Panel()
                 }
             </div>
         </div>
-        // <Menu menuRef={menuRef} buttonChildren={<Plus width={16} height={16}/>} triggerClassName="Button p-4">
-        //     <Button onClickFn={closeMenu}>option 1</Button>
-        // </Menu>
     );
 }
 

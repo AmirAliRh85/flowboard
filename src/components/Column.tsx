@@ -1,7 +1,7 @@
 import type { Card, Column, Priority} from "../utils/types";
 import { Card_C } from "./Card";
 import styles from "./Column.module.css";
-import Button from "./ui/Button";
+import {BButton, Button} from "./ui/Button";
 import { Plus } from "lucide-react";
 import { Dialog } from "./ui/Dialog";
 import { useBoardStore } from "../hooks/store";
@@ -19,6 +19,7 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
 
     const priorityRef = useRef<HTMLDivElement | null>(null);
     const [priority , setPriority] = useState<Priority>("low");
+    const dateRef = useRef<HTMLDivElement | null>(null);
     const [date , setDate] = useState("");
     
     function closeMenu(ref)
@@ -46,13 +47,13 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
                     <p>{col.name}</p>
                     <p className="color-s">{col.numOfTasks}</p>
                 </div>
-                <Button className="color-s p-4" onClickFn={() => setIsDialogOpen(true)}>
+                <Button className="color-s p-4" onClick={() => setIsDialogOpen(true)}>
                     <Plus width={16} height={16}/>
                 </Button>
                 <Dialog isOpen={isDialogOpen} onClose={() => setIsDialogOpen(false)}>
                     <div className={styles.dialogAddProject}>
                         <div>
-                            <h2 className="color font-h2">Create a new project</h2>
+                            <h2 className="color font-h2">Create a new Task</h2>
                         </div>
                         <form onSubmit={handleSubmit(onSubmit)}>
                             <div className={styles.div}>
@@ -60,21 +61,25 @@ export function Column_C({col , boardName} : {col : Column , boardName : string}
                                     <input placeholder="Task Title" className="Input" {...register("taskName")}/>
                                     <textarea placeholder="Add a description for your task" className="TextArea" {...register("taskDescription")}/>
                                 </div>
-                                <div className={styles.div2} {...register("taskPriority")}>
-                                    <Menu menuRef={priorityRef} buttonChildren={priority} triggerClassName="ButtonBordered">
-                                        <Button onClickFn={() => {setPriority("high"); closeMenu(priorityRef);}}>High</Button>
-                                        <Button onClickFn={() => {setPriority("medium"); closeMenu(priorityRef);}}>Medium</Button>
-                                        <Button onClickFn={() => {setPriority("low"); closeMenu(priorityRef);}}>Low</Button>
-                                    </Menu>
-                                    <Menu menuRef={priorityRef} buttonChildren={priority} triggerClassName="ButtonBordered">
-                                        <input className="InputN"></input>
-                                    </Menu>
+                                <div className={styles.div2}>
+                                    <div {...register("taskPriority")}>
+                                        <Menu menuRef={priorityRef} buttonChildren={priority} triggerClassName="BButton">
+                                            <Button onClick={() => {setPriority("high"); closeMenu(priorityRef);}}>High</Button>
+                                            <Button onClick={() => {setPriority("medium"); closeMenu(priorityRef);}}>Medium</Button>
+                                            <Button onClick={() => {setPriority("low"); closeMenu(priorityRef);}}>Low</Button>
+                                        </Menu>
+                                    </div>
+                                    <div>
+                                        {/* <Menu menuRef={dateRef} buttonChildren={date} triggerClassName="BButton">
+                                            <input placeholder="date" className="InputN" {...register("taskDate")} onChange={e => setDate(e.target.value)}></input>
+                                        </Menu> */}
+                                    </div>
                                 </div>
                             </div>
                             <hr/>
                             <div className={styles.div2}>
-                                <button type="submit" className="ButtonBordered">Add Task</button>
-                                <button type="button" onClick={() => setIsDialogOpen(false)} className="ButtonBordered">Cancel</button>
+                                <BButton type="submit">Add Task</BButton>
+                                <BButton type="button" onClick={() => setIsDialogOpen(false)}>Cancel</BButton>
                             </div>
                         </form>
                     </div>

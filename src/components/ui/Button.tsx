@@ -1,17 +1,24 @@
-import type { CSSProperties } from "react";
+import styles from "./Button.module.css";
 
-type ButtonProps = {
+type ButtonProps = React.ComponentPropsWithoutRef<"button"> | {
     children? : React.ReactNode;
-    onClickFn? : (e : React.MouseEvent) => void;
-    className? : string;
-    style? : CSSProperties;
+    className? : string
 };
 
-export default function Button(prop : ButtonProps)
+export function Button({children , className = "" , ...rest} : ButtonProps)
 {
     return (
-        <button type="button" onClick={prop.onClickFn} style={prop.style} className={`Button ${prop.className ?? ""}`}>
-            {prop.children}
+        <button {...rest} className={`${styles.Button} ${className}`}>
+            {children}
+        </button>
+    );
+}
+
+export function BButton({children , className = "" , ...rest} : ButtonProps)
+{
+    return (
+        <button {...rest} className={`${styles.BButton} ${className}`}>
+            {children}
         </button>
     );
 }

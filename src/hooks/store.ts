@@ -26,6 +26,8 @@ type BoardState =
     addBoard : (b : Board) => void;
     setBoard : (b : Board) => void;
 
+    addColumn : (boardsName : string , col : Column) => void;
+
     addCard : (boardName : string , col : Column , card : Card) => void;
 }
 
@@ -57,6 +59,27 @@ export const useBoardStore = create<BoardState>((set , get) =>
             next.set(b.name , b);
             return { boards : next };
         });
+    },
+
+    addColumn : (boardName : string , col : Column) =>
+    {
+        const _board : Board = {...get().boards.get(boardName)};
+        const _boards = new Map<string , Board>([...get().boards]);
+        
+        for (let i = 0 ; i < _board.columns.length ; i++)
+        {
+            if (_board.columns[i].name === col.name)
+            {
+                alert("This column already exists");
+                throw new Error("This column already exists");
+            }
+        }
+
+        _boards.get(boardName).columns.push(col);
+        _boards.get(boardName).numOfColumns++;
+        _boards.get(boardName).numOfTasks++;
+
+        return {boards : _boards};
     },
 
     addCard : (boardName : string , col : Column , card : Card) =>

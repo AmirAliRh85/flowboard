@@ -1,7 +1,7 @@
 import { Calendar } from "lucide-react";
 import type { Card } from "../utils/types";
+import {Button} from "./ui/Button";
 import styles from "./Card.module.css";
-import Button from "./ui/Button";
 
 export function Card_C({card} : {card : Card})
 {

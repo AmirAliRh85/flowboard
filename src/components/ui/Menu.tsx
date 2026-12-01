@@ -1,10 +1,11 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useId, useRef, useState } from "react";
 import styles from "./Menu.module.css";
 
 type MenuProps =
 {
     children? : React.ReactNode;
     buttonChildren? : React.ReactNode;
+    buttonNode? : React.ReactNode
     triggerClassName? : string;
     menuClassName? : string;
     
